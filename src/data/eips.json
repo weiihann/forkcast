@@ -4159,5 +4159,67 @@
       "Encourages more efficient smart contract design by reflecting true operational costs.",
       "Incentivizes developers to optimize state access patterns for better efficiency."
     ]
+  },
+  {
+    "id": 8058,
+    "title": "EIP-8058: Contract Bytecode Deduplication Discount",
+    "status": "Draft",
+    "description": "Reduces gas costs for deploying duplicate contract bytecode via access-list based mechanism",
+    "author": "Carlos Perez (@CPerezz), Wei Han Ng (@weiihann), Guillaume Ballet (@gballet)",
+    "type": "Standards Track",
+    "category": "Core",
+    "createdDate": "2025-10-22",
+    "discussionLink": "https://ethereum-magicians.org/t/eip-8058-contract-bytecode-deduplication-discount/25933",
+    "reviewer": "bot",
+    "forkRelationships": [
+      {
+        "forkName": "Glamsterdam",
+        "status": "Proposed",
+        "layer": "EL",
+        "champion": { "name": "Carlos Perez", "discord": "cperezz.eth" }
+      }
+    ],
+    "laymanDescription": "Introduces a gas discount for deploying contracts when the same bytecode already exists in the state.",
+    "northStars": ["Scale L1", "Improve UX"],
+    "northStarAlignment": {
+      "scaleL1": {
+        "description": "Reduces unnecessary gas costs for duplicate bytecode deployments, making the network more efficient and fair by charging based on actual storage consumption."
+      },
+      "improveUX": {
+        "description": "Dramatically reduces deployment costs for common patterns like factory contracts and proxy deployments, making it cheaper to deploy multiple instances of the same code."
+      }
+    },
+    "stakeholderImpacts": {
+      "endUsers": {
+        "description": "Lower costs when using applications that deploy multiple instances of the same bytecode."
+      },
+      "appDevs": {
+        "description": "Can deploy factory patterns and multiple contract instances much more cheaply by leveraging access lists to get deduplication discounts. Just need to include existing contract addresses in access lists."
+      },
+      "walletDevs": {
+        "description": "May want to optimize access list generation to help users automatically benefit from deduplication discounts when deploying known contracts."
+      },
+      "toolingInfra": {
+        "description": "Gas estimation tools need updates to account for potential deduplication discounts. Deployment tools can optimize by detecting duplicate bytecode and suggesting access list inclusions."
+      },
+      "layer2s": {
+        "description": "Can benefit from cheaper deployment of standard contracts and infrastructure. Reduces costs for deploying bridge contracts and other repeated patterns."
+      },
+      "stakersNodes": {
+        "description": "No additional storage burden since duplicate bytecode is already deduplicated at the database level. Just need to handle the new gas accounting logic."
+      },
+      "clClients": {
+        "description": "No impact on consensus layer as this purely affects execution layer gas accounting."
+      },
+      "elClients": {
+        "description": "Need to implement code hash set construction from access lists and modify gas accounting for contract creations."
+      }
+    },
+    "benefits": [
+      "Dramatically reduces costs for deploying contract with duplicate bytecode.",
+      "Make the gas cost for deploying contracts fairer.",
+      "Leverages existing access list feature, no need for drastic protocol changes.",
+      "Maintains consensus safety through deterministic deduplication checks."
+    ]
   }
 ]
